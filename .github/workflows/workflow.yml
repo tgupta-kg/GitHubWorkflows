@@ -32,6 +32,7 @@ jobs:
         run: cat test.txt
 
   Stage-2:
+    needs: [Stage-1]
     runs-on: ubuntu-latest
     steps:
       - name: Setup Java
