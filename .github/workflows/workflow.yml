@@ -35,3 +35,7 @@ jobs:
           java-version: "21"
       - name: Verify Java Update
         run: java -version
+      - name: Check Pipeline Variables
+        env:
+          PERSON: ${{ inputs.person }}
+        run: echo "Hello $PERSON"
