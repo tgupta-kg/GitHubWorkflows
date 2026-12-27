@@ -28,6 +28,10 @@ jobs:
           java -version
           pwd
           ls -altr
+
+  Stage-2:
+    runs-on: ubuntu-latest
+    steps:
       - name: Setup Java
         uses: actions/setup-java@v6
         with:
