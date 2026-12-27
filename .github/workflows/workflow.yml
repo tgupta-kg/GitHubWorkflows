@@ -5,4 +5,11 @@ jobs:
   Stage-1:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Hello World"
+      - name: Step 1
+        run: echo "Hello World"
+      - name: Step 2
+        run: |
+          whoami
+          java -version
+          pwd
+          ls -altr
