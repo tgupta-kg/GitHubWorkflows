@@ -8,6 +8,8 @@ jobs:
       - name: Step 1
         run: echo "Hello World"
       - name: Step 2
+        run: cat test.txt
+      - name: Step 3
         run: |
           whoami
           java -version
