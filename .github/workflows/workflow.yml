@@ -6,13 +6,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Step 1
-        run: echo "Hello World"
-      - name: Step 2
-        run: |
-          echo "Test new file" > test.txt
-          cat test.txt
+        run: echo "Starting the workflow"
+      - name: Fetching the code
+        uses: actions/checkout@v7
       - name: Step 3
         run: |
+          echo "Checkout Success"
           whoami
           java -version
           pwd
