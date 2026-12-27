@@ -1,15 +1,29 @@
 name: My First Workflow
-on: push
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 jobs:
   Stage-1:
     runs-on: ubuntu-latest
     steps:
       - name: Step 1
-        run: echo "Hello World"
-      - name: Step 2
+        run: echo "Starting the workflow"
+      - name: Fetching the code
+        uses: actions/checkout@v7
+      - name: Step 3
         run: |
+          echo "Checkout Success"
           whoami
           java -version
           pwd
           ls -altr
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: "temurin"
+          java-version: "21"
+      - name: Verify Java Update
+        run: java -version
