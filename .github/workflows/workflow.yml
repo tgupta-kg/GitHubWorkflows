@@ -5,6 +5,13 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      person:
+        description: Enter Username
+        required: true
+      age:
+        description: Enter age
+        required: true
 
 jobs:
   Stage-1:
