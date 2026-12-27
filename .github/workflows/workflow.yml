@@ -29,7 +29,9 @@ jobs:
           pwd
           ls -altr
       - name: Step 4
-        run: cat test.txt
+        run: |
+          echo "Hey there" > test.txt  
+          cat test.txt
 
   Stage-2:
     needs: [Stage-1]
