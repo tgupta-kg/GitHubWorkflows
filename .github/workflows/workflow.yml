@@ -1,0 +1,8 @@
+name: My First Workflow
+on: push
+
+jobs:
+  Stage-1:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Hello World"
