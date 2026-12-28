@@ -53,6 +53,7 @@ jobs:
         run: |
           export AGE=27
           cat $GITHUB_ENV
+          echo "TEST=testKey" >> "GITHUB_ENV"
       - name: Variables Demo
         env:
           COLOR: blue
@@ -62,3 +63,4 @@ jobs:
           echo "Commit ID: $GITHUB_SHA"
           echo "Locally declared variable color: $COLOR"
           echo "Accessing Previous Stage Age Variable: $AGE"
+          echo "Accessing Previous Stage TEST Variable: $TEST"
