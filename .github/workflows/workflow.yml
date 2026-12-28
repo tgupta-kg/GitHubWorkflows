@@ -64,3 +64,4 @@ jobs:
           echo "Locally declared variable color: $COLOR"
           echo "Accessing Previous Stage Age Variable: $AGE"
           echo "Accessing Previous Stage TEST Variable: $TEST"
+          echo "Workflow Expressions: ${{ github.action }} ${{ github.ref_name }}"
