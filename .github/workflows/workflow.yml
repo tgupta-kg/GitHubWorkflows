@@ -53,7 +53,7 @@ jobs:
         run: |
           export AGE=27
           cat $GITHUB_ENV
-          echo "TEST=testKey" >> "GITHUB_ENV"
+          echo "TEST=testKey" >> "$GITHUB_ENV"
       - name: Variables Demo
         env:
           COLOR: blue
