@@ -32,9 +32,13 @@ jobs:
         run: |
           echo "Hey there" > test.txt  
           cat test.txt
+      - name: Step 5
+        uses: actions/upload-artifact@v7
+        with:
+          name: Stage-1 Artifact
+          path: test.txt
 
   Stage-2:
-    needs: [Stage-1]
     runs-on: ubuntu-latest
     steps:
       - name: Setup Java
@@ -65,3 +69,26 @@ jobs:
           echo "Accessing Previous Stage Age Variable: $AGE"
           echo "Accessing Previous Stage TEST Variable: $TEST"
           echo "Workflow Expressions: ${{ github.action }} ${{ github.ref_name }}"
+      - name: Create Stage-2 Artifact
+        run: |
+          echo "Stage 2 file" >> stage-2.txt
+      - name: Upload Stage-2 Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: Stage-2 Artifact
+          path: stage-2.txt
+
+  Stage-3:
+    needs: [Stage-1, Stage-2]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Artifact from Stage 1
+        uses: actions/download-artifact@v7
+        with:
+          name: Stage-1 Artifact
+      - run: cat "test.txt"
+      - name: Download Artifact from Stage 2
+        uses: actions/download-artifact@v7
+        with:
+          name: Stage-2 Artifact
+      - run: cat "stage-2.txt"
