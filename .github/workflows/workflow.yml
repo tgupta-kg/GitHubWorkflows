@@ -45,6 +45,14 @@ jobs:
       - name: Verify Java Update
         run: java -version
       - name: Check Pipeline Variables
+        if: github.ref_name == 'main'
         env:
           PERSON: ${{ inputs.person }}
         run: echo "Hello $PERSON"
+      - name: Read Environment File
+        run: cat $GITHUB_ENV
+      - name: Read Basic Data (For Variables)
+        run: |
+          echo "GitHub_Actor: $GitHub_Actor"
+          echo "Branch: $GitHub_Ref_Name"
+          echo "Commit ID: $GitHub_SHA"
