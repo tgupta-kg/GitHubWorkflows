@@ -53,6 +53,6 @@ jobs:
         run: cat $GITHUB_ENV
       - name: Read Basic Data (For Variables)
         run: |
-          echo "GitHub_Actor: $GitHub_Actor"
-          echo "Branch: $GitHub_Ref_Name"
-          echo "Commit ID: $GitHub_SHA"
+          echo "GitHub_Actor: $GITHUB_ACTOR"
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "Commit ID: $GITHUB_SHA"
