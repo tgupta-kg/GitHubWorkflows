@@ -50,9 +50,15 @@ jobs:
           PERSON: ${{ inputs.person }}
         run: echo "Hello $PERSON"
       - name: Read Environment File
-        run: cat $GITHUB_ENV
-      - name: Read Basic Data (For Variables)
+        run: |
+          export AGE=27
+          cat $GITHUB_ENV
+      - name: Variables Demo
+        env:
+          COLOR: blue
         run: |
           echo "GitHub_Actor: $GITHUB_ACTOR"
           echo "Branch: $GITHUB_REF_NAME"
           echo "Commit ID: $GITHUB_SHA"
+          echo "Locally declared variable color: $COLOR"
+          echo "Accessing Previous Stage Age Variable: $AGE"
